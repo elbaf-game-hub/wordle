@@ -1,0 +1,29 @@
+name: wordle
+description: Wordle — Game Hub module.
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ">=3.3.0 <4.0.0"
+  flutter: ">=3.19.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  game_module:
+    path: ../../game_hub_core/game_module
+  game_assets:
+    path: ../../game_hub_core/game_assets
+  flutter_svg: ^2.0.10
+  audioplayers: ^5.2.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/svg/
+    - assets/sfx/
