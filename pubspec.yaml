@@ -1,5 +1,11 @@
 name: wordle
 description: Wordle — Game Hub module.
+
+# Mobile bundle identifiers
+#   Android: applicationId = com.elbaftech.game_hub.wordle
+#   iOS:     CFBundleIdentifier = com.elbaftech.game_hub.wordle
+#   Apply with: ./tool/apply_bundle_ids.sh wordle
+#
 version: 0.1.0
 publish_to: none
 
