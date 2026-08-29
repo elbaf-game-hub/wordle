@@ -123,14 +123,15 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
 
   @override
   Widget build(BuildContext context) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     return Theme(
-      data: buildGameTheme(Brightness.dark),
+      data: buildGameTheme(Theme.of(context).brightness),
       child: Focus(
         focusNode: _focusNode,
         autofocus: true,
         onKeyEvent: _handleKeyEvent,
         child: Scaffold(
-          backgroundColor: const Color(0xFF0B1120),
+          backgroundColor: isDark ? const Color(0xFF0B1120) : const Color(0xFFF1F5F9),
           appBar: GameAppBar(
             title: 'Wordle',
             score: Row(
