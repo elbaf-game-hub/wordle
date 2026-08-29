@@ -24,15 +24,15 @@ void main() {
       expect(find.text('Z'), findsOneWidget);
 
       // Tap letters to input 'HELLO'
-      await tester.tap(find.text('H'));
+      await tester.tap(find.text('H').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('E'));
+      await tester.tap(find.text('E').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('L'));
+      await tester.tap(find.text('L').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('L'));
+      await tester.tap(find.text('L').last);
       await tester.pumpAndSettle();
-      await tester.tap(find.text('O'));
+      await tester.tap(find.text('O').last);
       await tester.pumpAndSettle();
 
       // Submit guess

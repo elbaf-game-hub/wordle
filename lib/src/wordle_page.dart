@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:game_assets/game_assets.dart';
 
 import 'wordle_state.dart';
@@ -125,12 +124,13 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
   @override
   Widget build(BuildContext context) {
     return Theme(
-      data: buildGameTheme(Brightness.light),
+      data: buildGameTheme(Brightness.dark),
       child: Focus(
         focusNode: _focusNode,
         autofocus: true,
         onKeyEvent: _handleKeyEvent,
         child: Scaffold(
+          backgroundColor: const Color(0xFF0B1120),
           appBar: GameAppBar(
             title: 'Wordle',
             score: Row(
@@ -139,8 +139,8 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
                 if (_state.hardMode)
                   Container(
                     padding: const EdgeInsets.symmetric(
-                      horizontal: GameTokens.sm,
-                      vertical: 2,
+                      horizontal: 8,
+                      vertical: 3,
                     ),
                     margin: const EdgeInsets.only(right: 6),
                     decoration: BoxDecoration(
@@ -158,7 +158,7 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
                   ),
                 IconButton(
                   tooltip: 'Stats',
-                  icon: const Icon(Icons.bar_chart),
+                  icon: const Icon(Icons.bar_chart_rounded, color: Colors.white70),
                   onPressed: () => _showStatsModal(context),
                 ),
               ],
@@ -169,14 +169,14 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
           body: SafeArea(
             child: Column(
               children: [
-                const SizedBox(height: GameTokens.xs),
+                const SizedBox(height: 12),
                 // 5x6 Board Grid
                 Expanded(
                   child: Center(
                     child: Container(
-                      constraints: const BoxConstraints(maxWidth: 360),
+                      constraints: const BoxConstraints(maxWidth: 350),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: GameTokens.md,
+                        horizontal: 16,
                       ),
                       child: AspectRatio(
                         aspectRatio: 5 / 6,
@@ -190,10 +190,10 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
                     ),
                   ),
                 ),
-                const SizedBox(height: GameTokens.sm),
+                const SizedBox(height: 16),
                 // On-screen 3-row QWERTY Keyboard
                 _buildKeyboard(),
-                const SizedBox(height: GameTokens.sm),
+                const SizedBox(height: 16),
               ],
             ),
           ),
@@ -234,74 +234,55 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
   }
 
   Widget _buildTile(String letter, LetterState? state, bool isCurrent) {
-    String assetName;
     Color bgColor;
+    Color borderColor;
     Color textColor = Colors.white;
 
     if (state != null) {
       switch (state) {
         case LetterState.correct:
-          assetName = 'tile_correct';
-          bgColor = const Color(0xFF6AAA64);
+          bgColor = const Color(0xFF10B981); // Vibrant emerald
+          borderColor = const Color(0xFF059669);
           break;
         case LetterState.present:
-          assetName = 'tile_present';
-          bgColor = const Color(0xFFC9B458);
+          bgColor = const Color(0xFFF59E0B); // Amber
+          borderColor = const Color(0xFFD97706);
           break;
         case LetterState.absent:
-          assetName = 'tile_absent';
-          bgColor = const Color(0xFF787C7E);
+          bgColor = const Color(0xFF334155); // Dark slate
+          borderColor = const Color(0xFF1E293B);
           break;
       }
     } else if (letter.isNotEmpty) {
-      assetName = 'tile_filled';
-      bgColor = Colors.white;
-      textColor = Colors.black87;
+      bgColor = const Color(0xFF1E293B);
+      borderColor = const Color(0xFF64748B);
     } else {
-      assetName = 'tile_empty';
-      bgColor = Colors.white;
-      textColor = Colors.black87;
+      bgColor = const Color(0xFF0F172A);
+      borderColor = const Color(0xFF1E293B);
     }
 
-    final tileDecoration = BoxDecoration(
-      color: bgColor,
-      borderRadius: BorderRadius.circular(4),
-      border: state == null
-          ? Border.all(
-              color: letter.isNotEmpty
-                  ? const Color(0xFF565758)
-                  : const Color(0xFFD3D6DA),
-              width: 2,
-            )
-          : null,
-    );
-
     return Container(
-      decoration: tileDecoration,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(4),
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            SvgPicture.asset(
-              'assets/svg/wordle/$assetName.svg',
-              package: 'game_assets',
-              fit: BoxFit.fill,
-              placeholderBuilder: (context) => Container(
-                decoration: tileDecoration,
-              ),
-            ),
-            Center(
-              child: Text(
-                letter,
-                style: TextStyle(
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  color: textColor,
+      decoration: BoxDecoration(
+        color: bgColor,
+        borderRadius: BorderRadius.circular(6),
+        border: Border.all(color: borderColor, width: 2),
+        boxShadow: state != null && state == LetterState.correct
+            ? [
+                BoxShadow(
+                  color: const Color(0xFF10B981).withValues(alpha: 0.3),
+                  blurRadius: 8,
                 ),
-              ),
-            ),
-          ],
+              ]
+            : null,
+      ),
+      child: Center(
+        child: Text(
+          letter,
+          style: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.w900,
+            color: textColor,
+          ),
         ),
       ),
     );
@@ -313,15 +294,15 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
     const row3 = ['ENTER', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', 'BACKSPACE'];
 
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 4),
+      padding: const EdgeInsets.symmetric(horizontal: 6),
       constraints: const BoxConstraints(maxWidth: 500),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           _buildKeyboardRow(row1),
-          const SizedBox(height: 5),
+          const SizedBox(height: 6),
           _buildKeyboardRow(row2),
-          const SizedBox(height: 5),
+          const SizedBox(height: 6),
           _buildKeyboardRow(row3),
         ],
       ),
@@ -336,22 +317,20 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
         final flex = isSpecial ? 3 : 2;
 
         final state = _state.keyStates[key];
-        Color keyBgColor = const Color(0xFFD3D6DA);
-        Color textColor = Colors.black87;
+        Color keyBgColor = const Color(0xFF1E293B);
+        Color textColor = Colors.white;
 
         if (state != null) {
           switch (state) {
             case LetterState.correct:
-              keyBgColor = const Color(0xFF6AAA64);
-              textColor = Colors.white;
+              keyBgColor = const Color(0xFF10B981);
               break;
             case LetterState.present:
-              keyBgColor = const Color(0xFFC9B458);
-              textColor = Colors.white;
+              keyBgColor = const Color(0xFFF59E0B);
               break;
             case LetterState.absent:
-              keyBgColor = const Color(0xFF787C7E);
-              textColor = Colors.white;
+              keyBgColor = const Color(0xFF0F172A);
+              textColor = Colors.white38;
               break;
           }
         }
@@ -359,25 +338,25 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
         return Expanded(
           flex: flex,
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 2),
+            padding: const EdgeInsets.symmetric(horizontal: 2.5),
             child: SizedBox(
               height: 48,
               child: Material(
                 color: keyBgColor,
-                borderRadius: BorderRadius.circular(4),
+                borderRadius: BorderRadius.circular(6),
                 child: InkWell(
                   onTap: () => _onKeyPress(key),
-                  borderRadius: BorderRadius.circular(4),
+                  borderRadius: BorderRadius.circular(6),
                   child: Center(
                     child: isSpecial
                         ? (key == 'BACKSPACE'
-                            ? const Icon(Icons.backspace_outlined, size: 20)
-                            : Text(
+                            ? const Icon(Icons.backspace_outlined, size: 18, color: Colors.white)
+                            : const Text(
                                 'ENTER',
                                 style: TextStyle(
                                   fontSize: 11,
                                   fontWeight: FontWeight.bold,
-                                  color: textColor,
+                                  color: Colors.white,
                                 ),
                               ))
                         : Text(
