@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:game_module/game_module.dart';
+library wordle;
 
-part 'src/wordle_module.dart';
-part 'src/wordle_page.dart';
+export 'src/wordle_module.dart';
+export 'src/wordle_page.dart';
+export 'src/wordle_state.dart';

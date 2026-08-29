@@ -1,4 +1,7 @@
-part of '../wordle.dart';
+import 'package:flutter/material.dart';
+import 'package:game_module/game_module.dart';
+
+import 'wordle_page.dart';
 
 GameModule get wordleModule => const _WordleModule();
 
