@@ -263,19 +263,21 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
       textColor = Colors.black87;
     }
 
+    final tileDecoration = BoxDecoration(
+      color: bgColor,
+      borderRadius: BorderRadius.circular(4),
+      border: state == null
+          ? Border.all(
+              color: letter.isNotEmpty
+                  ? const Color(0xFF565758)
+                  : const Color(0xFFD3D6DA),
+              width: 2,
+            )
+          : null,
+    );
+
     return Container(
-      decoration: BoxDecoration(
-        color: bgColor,
-        borderRadius: BorderRadius.circular(4),
-        border: state == null
-            ? Border.all(
-                color: letter.isNotEmpty
-                    ? const Color(0xFF565758)
-                    : const Color(0xFFD3D6DA),
-                width: 2,
-              )
-            : null,
-      ),
+      decoration: tileDecoration,
       child: ClipRRect(
         borderRadius: BorderRadius.circular(4),
         child: Stack(
@@ -285,6 +287,9 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
               'assets/svg/wordle/$assetName.svg',
               package: 'game_assets',
               fit: BoxFit.fill,
+              placeholderBuilder: (context) => Container(
+                decoration: tileDecoration,
+              ),
             ),
             Center(
               child: Text(
@@ -333,24 +338,20 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
         final state = _state.keyStates[key];
         Color keyBgColor = const Color(0xFFD3D6DA);
         Color textColor = Colors.black87;
-        String assetKey = 'key_${key.toLowerCase()}_idle';
 
         if (state != null) {
           switch (state) {
             case LetterState.correct:
               keyBgColor = const Color(0xFF6AAA64);
               textColor = Colors.white;
-              assetKey = 'key_${key.toLowerCase()}_correct';
               break;
             case LetterState.present:
               keyBgColor = const Color(0xFFC9B458);
               textColor = Colors.white;
-              assetKey = 'key_${key.toLowerCase()}_present';
               break;
             case LetterState.absent:
               keyBgColor = const Color(0xFF787C7E);
               textColor = Colors.white;
-              assetKey = 'key_${key.toLowerCase()}_absent';
               break;
           }
         }
@@ -379,25 +380,13 @@ class _WordlePageState extends State<WordlePage> with SingleTickerProviderStateM
                                   color: textColor,
                                 ),
                               ))
-                        : Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              SvgPicture.asset(
-                                'assets/svg/wordle/$assetKey.svg',
-                                package: 'game_assets',
-                                fit: BoxFit.fill,
-                              ),
-                              Center(
-                                child: Text(
-                                  key,
-                                  style: TextStyle(
-                                    fontSize: 15,
-                                    fontWeight: FontWeight.bold,
-                                    color: textColor,
-                                  ),
-                                ),
-                              ),
-                            ],
+                        : Text(
+                            key,
+                            style: TextStyle(
+                              fontSize: 15,
+                              fontWeight: FontWeight.bold,
+                              color: textColor,
+                            ),
                           ),
                   ),
                 ),
